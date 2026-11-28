@@ -18,6 +18,10 @@ Before creating the alert rule, I created an Action Group in Azure Monitor.
 
 The Action Group is responsible for sending email notifications whenever the alert rule is triggered.
 
+
+<img width="929" height="563" alt="image" src="https://github.com/user-attachments/assets/513320bd-a35b-408c-a07d-5f3d2f5b20e4" />
+
+
 ## 3. Write a Kusto Query (KQL)
 
 Kusto Query Language (KQL) query to identify anonymous blob requests returning an HTTP 404 status code.
@@ -54,7 +58,8 @@ After preparing the KQL query and Action Group, I created an Azure Monitor alert
 - **Action Group:** `PublicBlobAccessActionGroup`
 - **Resource Group:** `ezitech-cloud-intern`
 
-<img width="1361" height="257" alt="image" src="https://github.com/user-attachments/assets/706d507c-4dc9-4db2-a0e4-175d6f32afc8" />
+<img width="1088" height="337" alt="image" src="https://github.com/user-attachments/assets/85dc0b7d-6e41-4b37-9ff1-74602b540627" />
+
 
 
 ## 5. Initial Testing and Investigation
