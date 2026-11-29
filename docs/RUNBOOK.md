@@ -1,5 +1,7 @@
 # Azure Monitor Alert for Public Blob Access Attempts
 
+**Formatted and Structured by ChatGPT** 
+
 ## 1. Objective
 
 Create an Azure Monitor alert rule to detect anonymous requests attempting to access blob files in an Azure Storage Account. Configure an email notification through an Action Group and document the testing and troubleshooting process.
