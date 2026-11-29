@@ -79,6 +79,9 @@ After preparing the KQL query and Action Group, I created an Azure Monitor alert
 <img width="1237" height="234" alt="image" src="https://github.com/user-attachments/assets/bd8bc95d-e18c-4b85-a596-a1cb6465e1ef" />
 
 
+#### Blocking an IP address before testing the alert rule was not mentioned in the task instructions.
+
+
 ## 6. Investigation and Verification 
 
 I performed an investigation to verify the configuration and understand the source of the HTTP 403 response.
