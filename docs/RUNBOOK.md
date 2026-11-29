@@ -88,15 +88,7 @@ I checked the following:
 1. **Container Public Access:** Verified the container's public access configuration in Azure. It was set to **Private**, meaning anonymous public access to the container was disabled.
 2. **Source IP Address:** Checked the IP address involved in the denied request. It was my own public IP address because I was conducting the alert rule testing.
 
-These checks helped confirm that the container was private and that the denied request originated from my own testing activity.
+<img width="836" height="415" alt="image" src="https://github.com/user-attachments/assets/ee96c950-a3ba-449e-9e17-2fae73eae036" />
 
 
-
-## 7. Security Purpose
-
-This configuration provides monitoring for anonymous blob requests that are denied with HTTP 403 responses.
-
-It helps administrators identify denied access attempts, investigate possible unauthorized requests, and receive email notifications when matching events occur.
-
-**Investigation Conclusion:** Following my supervisor's guidance, I verified that the container was private and that the source IP address belonged to my own testing environment. This helped establish the context of the 403 response and distinguish my authorized testing activity from an unknown external access attempt.
 
