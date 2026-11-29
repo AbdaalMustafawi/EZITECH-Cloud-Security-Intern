@@ -64,6 +64,9 @@ After preparing the KQL query and Action Group, I created an Azure Monitor alert
 
 <img width="1164" height="550" alt="image" src="https://github.com/user-attachments/assets/a795f0b5-d6af-4374-aef8-2e26008c5685" />
 
+### CLI Confirmation Output
+
+<img width="1294" height="207" alt="image" src="https://github.com/user-attachments/assets/ffb7dee6-6f24-469e-b0e4-9475f42393e1" />
 
 
 ## 5. Initial Testing and Investigation
