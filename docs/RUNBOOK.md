@@ -60,6 +60,10 @@ After preparing the KQL query and Action Group, I created an Azure Monitor alert
 
 <img width="1088" height="337" alt="image" src="https://github.com/user-attachments/assets/85dc0b7d-6e41-4b37-9ff1-74602b540627" />
 
+### Alert is configured to send an email to a test address I control
+
+<img width="1164" height="550" alt="image" src="https://github.com/user-attachments/assets/a795f0b5-d6af-4374-aef8-2e26008c5685" />
+
 
 
 ## 5. Initial Testing and Investigation
