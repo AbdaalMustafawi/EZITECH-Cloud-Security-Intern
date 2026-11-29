@@ -59,7 +59,7 @@ This repository will be updated throughout my internship as I complete new tasks
  
  /subscriptions/17b10937-87c4-4b7a-8c99-d36babadbffc/resourceGroups/ezitech-cloud-intern/providers/microsoft.insights/scheduledqueryrules/PublicBlobAccessAttempt
 
-### Link to RUNBOOK.md
+### Link to docs/RUNBOOK.md
 https://github.com/AbdaalMustafawi/EZITECH-Cloud-Security-Intern/blob/main/docs/RUNBOOK.md
 
 ## Internship Information
