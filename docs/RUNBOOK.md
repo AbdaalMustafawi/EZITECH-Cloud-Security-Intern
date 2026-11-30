@@ -70,13 +70,28 @@ After preparing the KQL query and Action Group, I created an Azure Monitor alert
 
 ## 5. Final Testing and Email Verification
 
-1. Sent another anonymous request while my public IP was blocked.
-2. Received HTTP 403.
-3. Azure Monitor detected the matching log entry.
-4. The alert successfully triggered.
-5. Received the email notification through the configured Action Group (Commited in alert.md).
+To verify that the Azure Monitor alert rule was working correctly, I performed the following tests:
 
+*Sent an anonymous request to the blob while my public IP address was blocked in the Storage Account firewall.
 
+### Command Used to Test the Alert Rule
+
+The following `curl` command was used to send an anonymous request to the blob:
+
+```bash
+curl -i "https://ezitechdeliverylogs2026.blob.core.windows.net/delivery-logs/delivery_logs.csv"
+```
+
+### Expected Result
+
+- **HTTP Status Code:** 403 Forbidden
+- **Authentication Type:** Anonymous
+- **Alert Status:** Triggered
+- **Notification:** Email successfully received through the configured Action Group.
+
+This confirmed that Azure Monitor successfully detected unauthorized anonymous blob access attempts and generated an email notification.(email commited in alert.md)
+
+### CLI Output
 <img width="1237" height="234" alt="image" src="https://github.com/user-attachments/assets/bd8bc95d-e18c-4b85-a596-a1cb6465e1ef" />
 
 
