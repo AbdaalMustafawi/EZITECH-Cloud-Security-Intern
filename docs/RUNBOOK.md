@@ -1,6 +1,5 @@
 # Azure Monitor Alert for Public Blob Access Attempts
 
-**Formatted and Structured by ChatGPT** 
 
 ## 1. Objective
 
