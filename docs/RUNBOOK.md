@@ -70,7 +70,7 @@ After preparing the KQL query and Action Group, I created an Azure Monitor alert
 
 ## 5. Final Testing and Email Verification
 
-#### The first request returned HTTP 404 because the blob request did not reach an existing blob.(while my public IP address was unblocked) Azure returned 404 (Not Found) instead of 403 (Forbidden)
+#### The first request returned HTTP 404, while my public IP address was unblocked and Azure returned 404 (Not Found) instead of 403 (Forbidden)
 
 To verify that the Azure Monitor alert rule was working correctly, I performed the following tests:
 
