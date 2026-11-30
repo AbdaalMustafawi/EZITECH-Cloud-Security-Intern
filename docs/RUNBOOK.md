@@ -72,9 +72,10 @@ After preparing the KQL query and Action Group, I created an Azure Monitor alert
 
 #### The first request returned HTTP 404, while my public IP address was unblocked and Azure returned 404 (Not Found) instead of 403 (Forbidden)
 
+
 To verify that the Azure Monitor alert rule was working correctly, I performed the following tests:
 
-*Sent an anonymous request to the blob while my public IP address was blocked in the Storage Account firewall.
+Sent an anonymous request to the blob while my public IP address was blocked in the Storage Account firewall.
 
 ### Command Used to Test the Alert Rule
 
