@@ -70,7 +70,7 @@ After preparing the KQL query and Action Group, I created an Azure Monitor alert
 
 ## 5. Final Testing and Email Verification
 
-#### The first request returned HTTP 404, while my public IP address was unblocked and Azure returned 404 (Not Found) instead of 403 (Forbidden)
+#### The first request returned HTTP 404, while my public IP address was unblocked in the Storage Account firewall and Azure returned 404 (Not Found) instead of 403 (Forbidden)
 
 
 
