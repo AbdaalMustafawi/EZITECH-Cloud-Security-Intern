@@ -2,13 +2,19 @@
   "Version": "2012-10-17",
   "Statement": [
     {
+      "Sid": "DenyEveryoneExceptMyIdentity",
       "Effect": "Deny",
       "Principal": "*",
       "Action": [
         "s3:GetObject",
         "s3:PutObject"
       ],
-      "Resource": "arn:aws:s3:::bright-future-school-docs/*"
+      "Resource": "arn:aws:s3:::bright-future-school-docs/*",
+      "Condition": {
+        "StringNotEquals": {
+          "aws:PrincipalArn": "arn:aws:iam::000000000000:root"
+        }
+      }
     }
   ]
 }
