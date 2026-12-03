@@ -97,9 +97,10 @@ All three files were successfully uploaded.
 
 Created `docs/policy.json` to deny public read and write access to bucket objects.
 
-During testing, I discovered that the initial policy also denied access to the bucket owner, including authorized access. I reported this policy behaviour to my mentor for investigation.
-
 ---
+
+<img width="824" height="209" alt="image" src="https://github.com/user-attachments/assets/42017f80-43b0-4d8a-b29d-aa0aa208a138" />
+
 
 ## 6. Enable S3 Block Public Access
 
@@ -130,6 +131,9 @@ aws s3api get-public-access-block `
 ```
 
 ---
+
+<img width="728" height="157" alt="image" src="https://github.com/user-attachments/assets/734bec69-dcf2-4467-bad6-4c3159be707e" />
+
 
 ## 7. Test Public Access Restrictions
 
