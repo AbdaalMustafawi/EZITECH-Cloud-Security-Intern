@@ -1,4 +1,4 @@
-# Task 1: Set Up LocalStack and Create a Secure S3 Bucket
+# Set Up LocalStack and Create a Secure S3 Bucket
 
 ## 1. Objective
 
