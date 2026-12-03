@@ -2,10 +2,17 @@
 
 ## 1. Objective
 
-The objective was to create a local AWS simulation environment using Docker and LocalStack, create an S3 bucket, upload three sample files, and configure security settings to prevent unauthorized public access.
-
-The task included installing Docker, starting LocalStack, configuring AWS CLI, creating an S3 bucket, uploading files, applying a bucket policy, enabling Block Public Access, and verifying security configurations.
-
+The following activities were performed:
+1. Install Docker and verify its installation.
+2. Start the LocalStack container.
+3. Verify that LocalStack is running.
+4. Configure AWS CLI to communicate with LocalStack.
+5. Create an S3 bucket.
+6. Upload three sample text files.
+7. Configure a bucket policy to deny unauthorized public read and write access.
+8. Enable S3 Block Public Access settings.
+9. Test public access restrictions.
+10. Verify the bucket ACL and attached bucket policy.
 ---
 
 ## 2. Install Docker and Start LocalStack
