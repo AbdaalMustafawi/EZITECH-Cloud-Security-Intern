@@ -170,9 +170,13 @@ curl.exe -i http://localhost:4566/bright-future-school-docs/file1.txt
 aws s3 cp s3://bright-future-school-docs/file1.txt . --endpoint-url http://localhost:4566
 ```
 
-The file downloaded successfully and displayed its contents. As I Deny any public access including me by modifing the policy.json
+
+The file downloaded successfully and displayed its contents. As I Deny any public access including me by modifing the 
+policy.json
+
 
 <img width="825" height="34" alt="image" src="https://github.com/user-attachments/assets/8aa5802e-ae2b-4f84-85ef-9683233ab040" />
+
 
 ### Important Note:
 
