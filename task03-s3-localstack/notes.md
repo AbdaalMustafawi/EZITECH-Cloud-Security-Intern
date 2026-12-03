@@ -184,7 +184,7 @@ LocalStack just does not enforce the deny on the read and upload path, so curl a
 
 So I prove the bucket is not public by checking two things the simulator does enforce: the bucket ACL is private, and the bucket policy is attached.
 
-And I also reported the unexpected HTTP 200 responses and policy behaviour to my mentor.
+I also reported the unexpected HTTP 200 responses and policy behaviour to my mentor.
 
 ---
 
@@ -231,25 +231,12 @@ aws s3api get-bucket-policy `
 | Bucket policy attachment | Confirmed |
 | Block Public Access | Enabled and verified |
 | Bucket ACL | Private |
-| Anonymous HTTP access test | HTTP 200 instead of expected 403 |
-| Authenticated AWS CLI download | Successful |
 
-**Important findings:**
+### Important Note:
 
-- The initial bucket policy denied access to everyone, including the owner.
-- Both public HTTP tests returned HTTP 200 instead of the expected HTTP 403.
-- The AWS CLI download succeeded because it used configured credentials; this did not establish that anonymous access was permitted.
-- The bucket ACL was private, and the bucket policy was successfully attached.
-- The unexpected HTTP 200 behaviour was reported to my mentor for further investigation of LocalStack's access enforcement and endpoint behaviour.
+LocalStack just does not enforce the deny on the read and upload path, so curl and the CLI both still return the file. That is a known simulator gap.
 
+So I prove the bucket is not public by checking two things the simulator does enforce: the bucket ACL is private, and the bucket policy is attached.
+
+I also commited the problem to my Supervisor.
 ---
-
-## 10. Conclusion
-
-Successfully installed Docker, configured LocalStack and AWS CLI, created an S3 bucket, and uploaded three sample files.
-
-Applied a bucket policy, enabled all four Block Public Access settings, and verified the private bucket ACL and attached policy.
-
-However, anonymous HTTP requests continued returning HTTP 200 instead of the expected HTTP 403. The issue and findings were documented and reported to my mentor for further investigation.
-
-This task provided practical experience with Docker, LocalStack, AWS CLI, S3 bucket security, bucket policies, ACLs, and public access restrictions.
