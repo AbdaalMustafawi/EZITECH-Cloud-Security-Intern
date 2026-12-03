@@ -17,7 +17,8 @@ Verified the installation in PowerShell:
 ```powershell
 docker --version
 ```
-<img width="820" height="58" alt="image" src="https://github.com/user-attachments/assets/a56459f9-c9e2-42c3-ac09-8140a9fe143d" />
+<img width="817" height="68" alt="image" src="https://github.com/user-attachments/assets/e9394874-c1fe-4021-bcd1-76fbb87dfe50" />
+
 
 Started LocalStack using Docker:
 
