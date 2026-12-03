@@ -196,6 +196,8 @@ aws s3api get-bucket-acl `
 
 **Result:** The ACL was private, with permissions restricted to the bucket owner.
 
+<img width="819" height="259" alt="image" src="https://github.com/user-attachments/assets/ff9a049e-ed59-46b2-95b5-6c2ec6ebb433" />
+
 **Check Attached Bucket Policy:**
 
 ```powershell
@@ -207,6 +209,9 @@ aws s3api get-bucket-policy `
 **Result:** The command successfully returned the policy, confirming that it was attached to the intended bucket.
 
 ---
+
+<img width="819" height="126" alt="image" src="https://github.com/user-attachments/assets/2ce27af5-592f-4ebc-b18a-48eebe3068c3" />
+
 
 ## 9. Final Findings and Troubleshooting
 
