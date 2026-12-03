@@ -1,10 +1,18 @@
 # Task 1: Set Up LocalStack and Create a Secure S3 Bucket
 
-## 1. Install Docker and Start LocalStack
+## 1. Objective
 
-Installed Docker Desktop from the official website: https://www.docker.com/
+The objective was to create a local AWS simulation environment using Docker and LocalStack, create an S3 bucket, upload three sample files, and configure security settings to prevent unauthorized public access.
 
-Verified installation:
+The task included installing Docker, starting LocalStack, configuring AWS CLI, creating an S3 bucket, uploading files, applying a bucket policy, enabling Block Public Access, and verifying security configurations.
+
+---
+
+## 2. Install Docker and Start LocalStack
+
+Downloaded and installed Docker Desktop from the official website: https://www.docker.com/
+
+Verified the installation in PowerShell:
 
 ```powershell
 docker --version
@@ -16,15 +24,28 @@ Started LocalStack using Docker:
 docker run -d --name localstack -p 127.0.0.1:4566:4566 -e LOCALSTACK_AUTH_TOKEN=$env:LOCALSTACK_AUTH_TOKEN localstack/localstack
 ```
 
-Verified LocalStack health:
+**Command details:**
+- `-d`: Runs the container in the background.
+- `--name`: Names the container `localstack`.
+- `-p`: Maps port 4566 to localhost.
+- `-e`: Passes the LocalStack authentication token.
+- `localstack/localstack`: Specifies the official Docker image.
+
+The authentication token was previously stored in the `LOCALSTACK_AUTH_TOKEN` PowerShell environment variable.
+
+### Verify LocalStack Health
 
 ```powershell
 curl.exe http://localhost:4566/_localstack/health
 ```
 
-## 2. Configure AWS CLI
+This endpoint displays the status of LocalStack services and confirms whether they are running.
 
-Configured dummy credentials for local testing:
+---
+
+## 3. Configure AWS CLI Credentials
+
+Configured dummy credentials for local testing because real AWS credentials are not required for LocalStack.
 
 ```powershell
 $env:AWS_ACCESS_KEY_ID = "test"
@@ -32,13 +53,21 @@ $env:AWS_SECRET_ACCESS_KEY = "test"
 $env:AWS_DEFAULT_REGION = "us-east-1"
 ```
 
-## 3. Create S3 Bucket
+These variables configure the access key, secret key, and default AWS region.
 
-Created a bucket named `bright-future-school-docs`:
+---
+
+## 4. Create an S3 Bucket and Upload Files
+
+Created an S3 bucket named `bright-future-school-docs`:
 
 ```powershell
-aws s3api create-bucket --bucket bright-future-school-docs --endpoint-url http://localhost:4566
+aws s3api create-bucket `
+  --bucket bright-future-school-docs `
+  --endpoint-url http://localhost:4566
 ```
+
+The `--endpoint-url` option directs AWS CLI requests to LocalStack instead of real AWS.
 
 Uploaded three sample text files:
 
@@ -48,11 +77,21 @@ aws s3 cp file2.txt s3://bright-future-school-docs/ --endpoint-url http://localh
 aws s3 cp file3.txt s3://bright-future-school-docs/ --endpoint-url http://localhost:4566
 ```
 
-## 4. Configure Bucket Security
+All three files were successfully uploaded.
 
-Created `docs/policy.json` to deny unauthorized public read and write access.
+---
 
-Enabled all four S3 Block Public Access settings:
+## 5. Create a Bucket Policy
+
+Created `docs/policy.json` to deny public read and write access to bucket objects.
+
+During testing, I discovered that the initial policy also denied access to the bucket owner, including authorized access. I reported this policy behaviour to my mentor for investigation.
+
+---
+
+## 6. Enable S3 Block Public Access
+
+Enabled all four Block Public Access settings:
 
 ```powershell
 aws s3api put-public-access-block `
@@ -61,7 +100,16 @@ aws s3api put-public-access-block `
   --endpoint-url http://localhost:4566
 ```
 
-Verified the configuration:
+**Settings explained:**
+
+| Setting | Purpose |
+|---|---|
+| `BlockPublicAcls` | Blocks public ACLs. |
+| `IgnorePublicAcls` | Ignores existing public ACLs. |
+| `BlockPublicPolicy` | Blocks public bucket policies. |
+| `RestrictPublicBuckets` | Restricts access to publicly configured buckets. |
+
+Verified the settings:
 
 ```powershell
 aws s3api get-public-access-block `
@@ -69,63 +117,101 @@ aws s3api get-public-access-block `
   --endpoint-url http://localhost:4566
 ```
 
-## 5. Test Public Access
+---
 
-Attempted to access `file1.txt` through its public HTTP URL:
+## 7. Test Public Access Restrictions
+
+### Test 1: Initial Public Access Test
+
+Attempted to access `file1.txt` through its HTTP URL:
 
 ```powershell
 curl.exe -i http://localhost:4566/bright-future-school-docs/file1.txt
 ```
 
-**Expected:** HTTP 403 Forbidden.
+- **Expected:** HTTP 403 Forbidden.
+- **Actual:** HTTP 200 OK.
 
-**Actual:** HTTP 200 OK.
+### Test 2: Repeat Public Access Test
 
-I repeated the test after enabling Block Public Access, but received HTTP 200 again.
+After enabling Block Public Access, repeated the same request:
 
-I also tested downloading the file through AWS CLI:
+```powershell
+curl.exe -i http://localhost:4566/bright-future-school-docs/file1.txt
+```
+
+- **Expected:** HTTP 403 Forbidden.
+- **Actual:** HTTP 200 OK.
+
+I also tested downloading the object through AWS CLI:
 
 ```powershell
 aws s3 cp s3://bright-future-school-docs/file1.txt . --endpoint-url http://localhost:4566
 ```
 
-The download succeeded because AWS CLI used my configured credentials. This was an authenticated request, not an anonymous public access test.
+The file downloaded successfully and displayed its contents. However, this was an authenticated request using my configured AWS CLI credentials, not an anonymous public access test.
 
-I reported the unexpected behaviour to my mentor.
+I reported the unexpected HTTP 200 responses and policy behaviour to my mentor.
 
-## 6. Verify Bucket ACL and Policy
+---
 
-Following my mentor's guidance, I verified the bucket ACL:
+## 8. Verify Bucket ACL and Attached Policy
 
-```powershell
-aws s3api get-bucket-acl --bucket bright-future-school-docs --endpoint-url http://localhost:4566
-```
+Following my mentor's guidance, I checked whether the bucket ACL was private and whether the bucket policy was attached.
 
-**Result:** Bucket ACL was private, with permissions restricted to the owner.
-
-Verified the attached bucket policy:
+**Check Bucket ACL:**
 
 ```powershell
-aws s3api get-bucket-policy --bucket bright-future-school-docs --endpoint-url http://localhost:4566
+aws s3api get-bucket-acl `
+  --bucket bright-future-school-docs `
+  --endpoint-url http://localhost:4566
 ```
 
-**Result:** The bucket policy was successfully attached.
+**Result:** The ACL was private, with permissions restricted to the bucket owner.
 
-## 7. Final Findings
+**Check Attached Bucket Policy:**
+
+```powershell
+aws s3api get-bucket-policy `
+  --bucket bright-future-school-docs `
+  --endpoint-url http://localhost:4566
+```
+
+**Result:** The command successfully returned the policy, confirming that it was attached to the intended bucket.
+
+---
+
+## 9. Final Findings and Troubleshooting
 
 | Security Check | Result |
 |---|---|
-| Docker and LocalStack | Successful |
+| Docker installation | Successful |
+| LocalStack startup and health check | Successful |
+| AWS CLI configuration | Successful |
 | S3 bucket creation | Successful |
-| Three file uploads | Successful |
-| Bucket policy attached | Verified |
-| Block Public Access | Enabled |
+| Three sample file uploads | Successful |
+| Bucket policy attachment | Confirmed |
+| Block Public Access | Enabled and verified |
 | Bucket ACL | Private |
-| Anonymous HTTP test | HTTP 200 (unexpected) |
-| AWS CLI download | Successful (authenticated) |
+| Anonymous HTTP access test | HTTP 200 instead of expected 403 |
+| Authenticated AWS CLI download | Successful |
 
-## 8. Conclusion
+**Important findings:**
 
-Successfully configured Docker, LocalStack, and an S3 bucket with three sample files. Applied a bucket policy, enabled Block Public Access, and verified the private ACL and attached policy.
+- The initial bucket policy denied access to everyone, including the owner.
+- Both public HTTP tests returned HTTP 200 instead of the expected HTTP 403.
+- The AWS CLI download succeeded because it used configured credentials; this did not establish that anonymous access was permitted.
+- The bucket ACL was private, and the bucket policy was successfully attached.
+- The unexpected HTTP 200 behaviour was reported to my mentor for further investigation of LocalStack's access enforcement and endpoint behaviour.
 
-However, anonymous HTTP requests continued returning HTTP 200 instead of the expected HTTP 403. This behaviour was documented and reported to my mentor for further investigation.
+---
+
+## 10. Conclusion
+
+Successfully installed Docker, configured LocalStack and AWS CLI, created an S3 bucket, and uploaded three sample files.
+
+Applied a bucket policy, enabled all four Block Public Access settings, and verified the private bucket ACL and attached policy.
+
+However, anonymous HTTP requests continued returning HTTP 200 instead of the expected HTTP 403. The issue and findings were documented and reported to my mentor for further investigation.
+
+This task provided practical experience with Docker, LocalStack, AWS CLI, S3 bucket security, bucket policies, ACLs, and public access restrictions.
