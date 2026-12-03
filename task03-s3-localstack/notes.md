@@ -159,15 +159,26 @@ curl.exe -i http://localhost:4566/bright-future-school-docs/file1.txt
 - **Expected:** HTTP 403 Forbidden.
 - **Actual:** HTTP 200 OK.
 
-I also tested downloading the object through AWS CLI:
+<img width="740" height="195" alt="image" src="https://github.com/user-attachments/assets/e0d0ce74-f693-4411-84c5-ce49b0111036" />
+
+
+#### I also tested downloading the object through AWS CLI (*Currently I Deny any public access including me by modifing the policy.json and change the policy back to deny everyone except me after runing the below test):
 
 ```powershell
 aws s3 cp s3://bright-future-school-docs/file1.txt . --endpoint-url http://localhost:4566
 ```
 
-The file downloaded successfully and displayed its contents. However, this was an authenticated request using my configured AWS CLI credentials, not an anonymous public access test.
+The file downloaded successfully and displayed its contents. As I Deny any public access including me by modifing the policy.json
 
-I reported the unexpected HTTP 200 responses and policy behaviour to my mentor.
+<img width="825" height="34" alt="image" src="https://github.com/user-attachments/assets/8aa5802e-ae2b-4f84-85ef-9683233ab040" />
+
+### Important Note:
+
+LocalStack just does not enforce the deny on the read and upload path, so curl and the CLI both still return the file. That is a known simulator gap.
+
+So I prove the bucket is not public by checking two things the simulator does enforce: the bucket ACL is private, and the bucket policy is attached.
+
+And I also reported the unexpected HTTP 200 responses and policy behaviour to my mentor.
 
 ---
 
