@@ -33,6 +33,9 @@ docker run -d --name localstack -p 127.0.0.1:4566:4566 -e LOCALSTACK_AUTH_TOKEN=
 
 The authentication token was previously stored in the `LOCALSTACK_AUTH_TOKEN` PowerShell environment variable.
 
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/3d990013-e1e4-4078-9d82-ecd2e5bc55a6" />
+
+
 ### Verify LocalStack Health
 
 ```powershell
@@ -42,6 +45,9 @@ curl.exe http://localhost:4566/_localstack/health
 This endpoint displays the status of LocalStack services and confirms whether they are running.
 
 ---
+
+<img width="841" height="279" alt="image" src="https://github.com/user-attachments/assets/ef7c2f35-7c6b-4ded-b4e9-c0f94381ed4e" />
+
 
 ## 3. Configure AWS CLI Credentials
 
@@ -69,6 +75,9 @@ aws s3api create-bucket `
 
 The `--endpoint-url` option directs AWS CLI requests to LocalStack instead of real AWS.
 
+<img width="838" height="131" alt="image" src="https://github.com/user-attachments/assets/92a26fcf-4b50-4afb-9c21-2011a9e8818b" />
+
+
 Uploaded three sample text files:
 
 ```powershell
@@ -80,6 +89,9 @@ aws s3 cp file3.txt s3://bright-future-school-docs/ --endpoint-url http://localh
 All three files were successfully uploaded.
 
 ---
+
+<img width="748" height="130" alt="image" src="https://github.com/user-attachments/assets/ed4202a3-2eb5-4504-99a1-6fb05bc05e64" />
+
 
 ## 5. Create a Bucket Policy
 
