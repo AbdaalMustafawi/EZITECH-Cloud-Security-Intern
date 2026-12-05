@@ -1,4 +1,4 @@
-# Task 2: Configure IAM Users with Least Privilege Access
+# Configure IAM Users with Least Privilege Access
 
 ## 1. Objective
 
