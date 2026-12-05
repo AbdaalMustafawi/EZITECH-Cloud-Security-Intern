@@ -84,6 +84,8 @@ The `teacher-policy.json` file allows the following permissions:
 
 The policy does not grant permission to upload, modify, or delete objects.
 
+<img width="845" height="295" alt="image" src="https://github.com/user-attachments/assets/fd479ce4-52da-44c7-8ff7-eaa9dab62ead" />
+
 ### 4.2 Admin Policy
 
 The admin user requires read and write access to the S3 bucket.
@@ -96,6 +98,8 @@ The `admin-policy.json` file allows the following permissions:
 
 This policy provides the admin user with the required S3 read and write permissions.
 
+<img width="845" height="308" alt="image" src="https://github.com/user-attachments/assets/b19a2a2c-c2cd-4abf-9cda-e35f6a67ba04" />
+
 ## 5. Create IAM Policies in LocalStack
 
 After creating both JSON policy files, I used the AWS CLI to create the IAM policies in LocalStack.
@@ -105,14 +109,14 @@ After creating both JSON policy files, I used the AWS CLI to create the IAM poli
 ```powershell
 aws --endpoint-url=http://localhost:4566 iam create-policy --policy-name TeacherReadOnlyPolicy --policy-document file://teacher-policy.json
 ```
+<img width="838" height="241" alt="image" src="https://github.com/user-attachments/assets/a4fa1056-7999-4470-820d-916947d09799" />
 
 **Create the admin policy:**
 
 ```powershell
 aws --endpoint-url=http://localhost:4566 iam create-policy --policy-name AdminReadWritePolicy --policy-document file://admin-policy.json
 ```
-
-These commands created the two IAM policies using their respective JSON policy documents.
+<img width="842" height="261" alt="image" src="https://github.com/user-attachments/assets/2929ced3-3f91-47e5-86bb-90d25fca74ab" />
 
 ## 6. Attach Policies to IAM Users
 
