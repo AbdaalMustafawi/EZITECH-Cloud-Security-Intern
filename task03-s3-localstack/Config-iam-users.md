@@ -21,6 +21,8 @@ Before starting the configuration process, I had already completed all the requi
 
 IAM enforcement is disabled by default in LocalStack. Therefore, I needed to recreate the LocalStack container with the `ENFORCE_IAM=1` environment variable enabled.
 
+Before recreating the container, I used the LocalStack CLI to restore the previous container's important configurations, including environment variables and access key settings.
+
 I used the following PowerShell command:
 
 ```powershell
@@ -44,7 +46,7 @@ docker run -d --name localstack `
 - `PERSISTENCE=1`: Enables LocalStack persistence.
 - `$imageId`: Uses the previously identified Docker image.
 
-**Important:** Before recreating the container, I used the LocalStack CLI to restore the previous container's important configurations, including environment variables and access key settings.
+
 
 ## 3. Create IAM Users
 
