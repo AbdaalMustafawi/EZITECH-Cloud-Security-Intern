@@ -66,6 +66,9 @@ aws --endpoint-url=http://localhost:4566 iam create-user --user-name admin
 
 Both users were successfully created in the LocalStack IAM environment.
 
+<img width="841" height="273" alt="image" src="https://github.com/user-attachments/assets/544feb89-6d0f-4374-8ddf-89fd68da4660" />
+
+
 ## 4. Create IAM Policies
 
 I created separate JSON policy files for both users to implement least privilege access.
