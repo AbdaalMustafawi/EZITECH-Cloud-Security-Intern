@@ -19,9 +19,9 @@ The following activities were performed:
 
 Before starting the configuration process, I had already completed all the required steps except enabling IAM enforcement in LocalStack.
 
-IAM enforcement is disabled by default in LocalStack. Therefore, I needed to recreate the LocalStack container with the `ENFORCE_IAM=1` environment variable enabled.
-
 **Before recreating the container**, I used the LocalStack CLI to restore the previous container's important configurations, including environment variables and access key settings.
+
+IAM enforcement is disabled by default in LocalStack. Therefore, I needed to recreate the LocalStack container with the `ENFORCE_IAM=1` environment variable enabled.
 
 I used the following PowerShell command:
 
