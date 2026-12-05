@@ -127,12 +127,14 @@ After creating the policies, I attached each policy to its respective IAM user.
 ```powershell
 aws --endpoint-url=http://localhost:4566 iam attach-user-policy --user-name teacher --policy-arn arn:aws:iam::000000000000:policy/TeacherReadOnlyPolicy
 ```
+<img width="832" height="158" alt="image" src="https://github.com/user-attachments/assets/e04b438d-635e-47f5-b5d4-7472af9d21a7" />
 
 **Attach the read/write policy to the admin:**
 
 ```powershell
 aws --endpoint-url=http://localhost:4566 iam attach-user-policy --user-name admin --policy-arn arn:aws:iam::000000000000:policy/AdminReadWritePolicy
 ```
+<img width="834" height="177" alt="image" src="https://github.com/user-attachments/assets/24c514d5-ba2d-428f-92a7-31079718bf8b" />
 
 As a result:
 
