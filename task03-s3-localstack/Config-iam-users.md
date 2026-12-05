@@ -178,9 +178,9 @@ aws --endpoint-url=http://localhost:4566 --profile teacher s3 cp .\teacher-test.
 
 **Result:** Access was denied. The teacher user could not upload the file.
 
-**The result is commited in teacher-write-denied.log in task03-s3-localstack folder **
+#### The result is commited in teacher-write-denied.log in task03-s3-localstack folder 
 
-#### Link of file:
+#### Link to Result file:
 
 https://github.com/AbdaalMustafawi/EZITECH-Cloud-Security-Intern/blob/main/task03-s3-localstack/teacher-write-denied.log
 
