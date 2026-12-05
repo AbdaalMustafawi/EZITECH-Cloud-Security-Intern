@@ -102,7 +102,7 @@ This policy provides the admin user with the required S3 read and write permissi
 
 ## 5. Create IAM Policies in LocalStack
 
-After creating both JSON policy files, I used the AWS CLI to create the IAM policies in LocalStack.
+After creating both JSON policy files, I used the AWS CLI to create the IAM policies in LocalStack. The policy files(admin-policy.json & teacher-policy.json) are present in task03-s3-localstack folder.
 
 **Create the teacher policy:**
 
