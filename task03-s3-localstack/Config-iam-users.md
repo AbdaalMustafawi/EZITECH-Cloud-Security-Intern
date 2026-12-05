@@ -176,9 +176,8 @@ aws --endpoint-url=http://localhost:4566 --profile teacher s3 cp .\teacher-test.
 - `teacher-denied-test.txt`: The destination object name in the bucket.
 - `> .\logs\teacher-write-denied.log 2>&1`: Saves both standard output and error output in the log file.
 
-**Expected result:** The upload should fail because the teacher policy does not include `s3:PutObject`.
+**Result:** Access was denied. The teacher user could not upload the file.
 
-**Actual result:** Access was denied. The teacher user could not upload the file.
 
 ### 8.2 Test Admin Write Access (Expected: Success)
 
@@ -195,9 +194,9 @@ aws --endpoint-url=http://localhost:4566 --profile admin s3 cp .\admin-test.txt 
 - `admin-test.txt`: The local source file.
 - `admin-test.txt`: The destination object name in the bucket.
 
-**Expected result:** The upload should succeed because the admin policy includes `s3:PutObject`.
+**Result:** The admin user successfully uploaded the file to the S3 bucket.
 
-**Actual result:** The admin user successfully uploaded the file to the S3 bucket.
+<img width="842" height="74" alt="image" src="https://github.com/user-attachments/assets/bc7981a6-e4c4-4283-bdc4-044702148680" />
 
 ## 9. Final Results
 
