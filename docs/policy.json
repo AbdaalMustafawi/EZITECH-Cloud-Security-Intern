@@ -1,8 +1,9 @@
+
 {
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "DenyEveryoneExceptMyIdentity",
+      "Sid": "DenyEveryoneExceptApprovedUsers",
       "Effect": "Deny",
       "Principal": "*",
       "Action": [
@@ -11,8 +12,12 @@
       ],
       "Resource": "arn:aws:s3:::bright-future-school-docs/*",
       "Condition": {
-        "StringNotEquals": {
-          "aws:PrincipalArn": "arn:aws:iam::000000000000:root"
+        "ArnNotEquals": {
+          "aws:PrincipalArn": [
+            "arn:aws:iam::000000000000:root",
+            "arn:aws:iam::000000000000:user/admin",
+            "arn:aws:iam::000000000000:user/teacher"
+          ]
         }
       }
     }
